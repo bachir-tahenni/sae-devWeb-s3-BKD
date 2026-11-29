@@ -54,6 +54,17 @@ function comparerDates($a, $b)
     return strcmp($a['prochaine'], $b['prochaine']);
 }
 
+function comparerPrix($a, $b)
+{
+    if ($a['cout_mensuel'] == $b['cout_mensuel']) {
+        return 0;
+    }
+    if ($a['cout_mensuel'] < $b['cout_mensuel']) {
+        return 1;
+    }
+    return -1;
+}
+
 function afficherLogo()
 {
     echo '<span class="badge bg-success">&#8635;</span> ';

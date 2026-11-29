@@ -3,9 +3,14 @@ require_once __DIR__ . '/Controller/TableauDeBordController.php';
 
 class TableauDeBordRouter
 {
-    public function __construct(private TableauDeBordController $controleur) {}
+    private $controleur;
 
-    public function router(): void
+    public function __construct($controleur)
+    {
+        $this->controleur = $controleur;
+    }
+
+    public function router()
     {
         $route = $_GET['route'] ?? 'afficher';
 

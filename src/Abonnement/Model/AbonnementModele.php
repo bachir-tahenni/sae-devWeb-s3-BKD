@@ -18,9 +18,25 @@ class AbonnementModele extends BDD
 
         foreach ($abonnements as $i => $abonnement) {
             $abonnements[$i]['prochaine'] = prochaineDate($abonnement['date_renouvellement'], $abonnement['frequence']);
+            if ($abonnement['frequence'] == 'annuel') {
+                $abonnements[$i]['cout_mensuel'] = $abonnement['prix'] / 12;
+            } else {
+                $abonnements[$i]['cout_mensuel'] = $abonnement['prix'];
+            }
         }
         usort($abonnements, 'comparerDates');
         return $abonnements;
+    }
+
+    public function listeActifs($idUtilisateur, $idCategorie = 0)
+    {
+        $resultat = [];
+        foreach ($this->liste($idUtilisateur) as $abonnement) {
+            if ($abonnement['statut'] != 'resilie' && ($idCategorie == 0 || $abonnement['id_categorie'] == $idCategorie)) {
+                $resultat[] = $abonnement;
+            }
+        }
+        return $resultat;
     }
 
     public function trouver($id, $idUtilisateur)
