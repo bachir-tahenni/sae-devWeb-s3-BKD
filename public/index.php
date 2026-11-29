@@ -1,38 +1,24 @@
 <?php
-require_once __DIR__ . "/../src/connexion.php";
-require_once __DIR__ . "/../src/Controleur/AccueilControleur.php";
-require_once __DIR__ . "/../src/Controleur/TableauDeBordControleur.php";
-require_once __DIR__ . "/../src/Controleur/AbonnementControleur.php";
-require_once __DIR__ . "/../src/Controleur/CalendrierControleur.php";
+session_start();
 
-$accueilControleur = new AccueilControleur();
-$tableauDeBordControleur = new TableauDeBordControleur();
-$abonnementControleur = new AbonnementControleur();
-$calendrierControleur = new CalendrierControleur();
+require_once __DIR__ . '/../src/Accueil/AccueilRouter.php';
+require_once __DIR__ . '/../src/TableauDeBord/TableauDeBordRouter.php';
+require_once __DIR__ . '/../src/Abonnement/AbonnementRouter.php';
+require_once __DIR__ . '/../src/Calendrier/CalendrierRouter.php';
 
-$routes = [
-    "accueil" => [
-        "afficher" => [$accueilControleur, "afficher"]
-    ],
-    "tableau_de_bord" => [
-        "afficher" => [$tableauDeBordControleur, "afficher"]
-    ],
-    "abonnement" => [
-        "liste" => [$abonnementControleur, "liste"]
-    ],
-    "calendrier" => [
-        "afficher" => [$calendrierControleur, "afficher"]
-    ]
-];
+$module = $_GET['module'] ?? 'accueil';
 
-$module = $_GET["module"] ?? "accueil";
-$action = $_GET["action"] ?? "afficher";
-
-if (!isset($routes[$module][$action])) {
+if ($module === 'accueil') {
+    $routeur = new AccueilRouter(new AccueilController(new AccueilView()));
+} elseif ($module === 'tableau_de_bord') {
+    $routeur = new TableauDeBordRouter(new TableauDeBordController(new TableauDeBordView()));
+} elseif ($module === 'abonnement') {
+    $routeur = new AbonnementRouter(new AbonnementController(new AbonnementView()));
+} elseif ($module === 'calendrier') {
+    $routeur = new CalendrierRouter(new CalendrierController(new CalendrierView()));
+} else {
     http_response_code(404);
-    require __DIR__ . "/../vues/erreur404.php";
-    return;
+    die('Module inconnu');
 }
 
-$route = $routes[$module][$action];
-$route();
+$routeur->router();
