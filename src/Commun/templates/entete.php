@@ -25,6 +25,10 @@ $module = $_GET['module'] ?? '';
                            href="index.php?module=calendrier&amp;route=afficher">Calendrier</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link px-3 <?= $module == 'communaute' ? 'active bg-success' : '' ?>"
+                           href="index.php?module=communaute&amp;route=afficher">Communauté</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link px-3 <?= $module == 'resiliation' ? 'active bg-success' : '' ?>"
                            href="index.php?module=resiliation&amp;route=suivi">Résiliations</a>
                     </li>

@@ -7,6 +7,7 @@ require_once __DIR__ . '/../src/TableauDeBord/TableauDeBordRouter.php';
 require_once __DIR__ . '/../src/Abonnement/AbonnementRouter.php';
 require_once __DIR__ . '/../src/Calendrier/CalendrierRouter.php';
 require_once __DIR__ . '/../src/Resiliation/ResiliationRouter.php';
+require_once __DIR__ . '/../src/Communaute/CommunauteRouter.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && !Csrf::verifier($_POST['jeton'] ?? '')) {
     http_response_code(403);
@@ -23,7 +24,7 @@ if (isset($_GET['module'])) {
     $module = 'authentification';
 }
 
-$modulesUtilisateur = ['tableau_de_bord', 'abonnement', 'calendrier', 'resiliation'];
+$modulesUtilisateur = ['tableau_de_bord', 'abonnement', 'calendrier', 'resiliation', 'communaute'];
 
 if (in_array($module, $modulesUtilisateur) && $role != 'utilisateur') {
     header('Location: index.php?module=authentification&route=connexion');
@@ -40,6 +41,8 @@ if ($module === 'authentification') {
     $routeur = new CalendrierRouter(new CalendrierController(new CalendrierView()));
 } elseif ($module === 'resiliation') {
     $routeur = new ResiliationRouter(new ResiliationController(new ResiliationView()));
+} elseif ($module === 'communaute') {
+    $routeur = new CommunauteRouter(new CommunauteController(new CommunauteView()));
 } else {
     http_response_code(404);
     die('Module inconnu');

@@ -1,5 +1,8 @@
 PRAGMA foreign_keys = ON;
 
+DROP TABLE IF EXISTS signalement;
+DROP TABLE IF EXISTS message;
+DROP TABLE IF EXISTS avis;
 DROP TABLE IF EXISTS abonnement;
 DROP TABLE IF EXISTS fournisseur;
 DROP TABLE IF EXISTS categorie;
@@ -43,8 +46,35 @@ CREATE TABLE abonnement (
     id_fournisseur           INTEGER REFERENCES fournisseur (id) ON DELETE SET NULL
 );
 
+CREATE TABLE message (
+    id              INTEGER PRIMARY KEY,
+    contenu         TEXT    NOT NULL,
+    date_envoi      TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_utilisateur  INTEGER NOT NULL REFERENCES utilisateur (id) ON DELETE CASCADE,
+    id_fournisseur  INTEGER NOT NULL REFERENCES fournisseur (id) ON DELETE CASCADE
+);
+
+CREATE TABLE signalement (
+    id_message        INTEGER NOT NULL REFERENCES message (id) ON DELETE CASCADE,
+    id_utilisateur    INTEGER NOT NULL REFERENCES utilisateur (id) ON DELETE CASCADE,
+    date_signalement  TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_message, id_utilisateur)
+);
+
+CREATE TABLE avis (
+    id              INTEGER PRIMARY KEY,
+    positif         INTEGER NOT NULL CHECK (positif IN (0, 1)),
+    commentaire     TEXT    NOT NULL,
+    date_avis       TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_utilisateur  INTEGER NOT NULL REFERENCES utilisateur (id) ON DELETE CASCADE,
+    id_fournisseur  INTEGER NOT NULL REFERENCES fournisseur (id) ON DELETE CASCADE,
+    UNIQUE (id_utilisateur, id_fournisseur)
+);
+
 INSERT INTO utilisateur (pseudo, email, mot_de_passe_hash, role) VALUES
-('Demo',      'demo@abonio.fr',    '$2y$10$JT2CrBrXQWCdJcfs/Df11.YD7.io2.h68KqmE.eX2yL4LHRuplAfG', 'utilisateur');
+('Demo',      'demo@abonio.fr',    '$2y$10$JT2CrBrXQWCdJcfs/Df11.YD7.io2.h68KqmE.eX2yL4LHRuplAfG', 'utilisateur'),
+('Camille_R', 'camille@abonio.fr', '!', 'utilisateur'),
+('Sofia_B',   'sofia@abonio.fr',   '!', 'utilisateur');
 
 INSERT INTO categorie (nom) VALUES
 ('Streaming'), ('Musique'), ('Télécom'), ('Sport');
@@ -62,3 +92,15 @@ INSERT INTO abonnement (nom, prix, frequence, date_renouvellement, id_utilisateu
 ('Forfait mobile', 19.99, 'mensuel', '2026-12-25', 1, 3, 3),
 ('Salle de sport', 24.99, 'mensuel', '2026-12-02', 1, 4, 4),
 ('Prime',          69.90, 'annuel',  '2027-03-14', 1, 1, 5);
+
+INSERT INTO message (contenu, date_envoi, id_utilisateur, id_fournisseur) VALUES
+('Quelqu''un a déjà résilié avant la date limite ? Comment ça s''est passé ?', '2026-11-03 18:42:00', 2, 1),
+('Est-ce que l''offre partagée est toujours disponible ?',                     '2026-11-04 09:17:00', 3, 1),
+('Je vends un compte partagé, contactez-moi en privé.',                        '2026-11-04 20:11:00', 3, 2);
+
+INSERT INTO signalement (id_message, id_utilisateur, date_signalement) VALUES
+(3, 2, '2026-11-05 08:30:00');
+
+INSERT INTO avis (positif, commentaire, date_avis, id_utilisateur, id_fournisseur) VALUES
+(1, 'Prix correct et résiliation simple depuis la page du compte.', '2026-11-03 10:00:00', 2, 1),
+(0, 'Plusieurs hausses de prix en un an, c''est dommage.',          '2026-11-02 14:00:00', 3, 1);
