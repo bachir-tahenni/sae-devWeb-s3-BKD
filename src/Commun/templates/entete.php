@@ -24,6 +24,10 @@ $module = $_GET['module'] ?? '';
                         <a class="nav-link px-3 <?= $module == 'calendrier' ? 'active bg-success' : '' ?>"
                            href="index.php?module=calendrier&amp;route=afficher">Calendrier</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 <?= $module == 'resiliation' ? 'active bg-success' : '' ?>"
+                           href="index.php?module=resiliation&amp;route=suivi">Résiliations</a>
+                    </li>
             </ul>
             <form method="post" action="index.php?module=authentification&amp;route=deconnexion" class="mt-lg-5 px-3">
                 <?= Csrf::champ() ?>

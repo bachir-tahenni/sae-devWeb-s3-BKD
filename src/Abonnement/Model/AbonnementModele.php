@@ -85,6 +85,12 @@ class AbonnementModele extends BDD
         ]);
     }
 
+    public function resilier($id, $idUtilisateur)
+    {
+        $requete = self::$pdo->prepare("UPDATE abonnement SET statut = 'resilie' WHERE id = ? AND id_utilisateur = ?");
+        $requete->execute([$id, $idUtilisateur]);
+    }
+
     public function categories()
     {
         $requete = self::$pdo->query('SELECT * FROM categorie ORDER BY nom');

@@ -1,4 +1,6 @@
 <?php
+const MOIS = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+
 const COULEURS_CATEGORIES = [
     'Streaming' => 'warning',
     'Musique' => 'primary',

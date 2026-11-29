@@ -35,7 +35,8 @@ class AbonnementView extends Vue
                                     <div class="fw-bold"><?= e($a['nom']) ?></div>
                                     <div class="small text-muted"><?= e($a['fournisseur'] ?? '') ?></div>
                                     <div class="small d-lg-none">
-                                        <?= e($a['categorie']) ?> - <?= dateFr($a['prochaine']) ?>
+                                        <?= e($a['categorie']) ?> -
+                                        <?= $a['statut'] == 'resilie' ? 'Résilié' : dateFr($a['prochaine']) ?>
                                     </div>
                                 </td>
                                 <td class="d-none d-lg-table-cell">
@@ -44,10 +45,14 @@ class AbonnementView extends Vue
                                 </td>
                                 <td class="text-nowrap"><?= euros($a['prix']) ?></td>
                                 <td class="d-none d-lg-table-cell"><?= $a['frequence'] == 'annuel' ? 'Annuel' : 'Mensuel' ?></td>
-                                <td class="d-none d-lg-table-cell"><?= dateFr($a['prochaine']) ?></td>
+                                <td class="d-none d-lg-table-cell">
+                                    <?= $a['statut'] == 'resilie' ? 'Résilié' : dateFr($a['prochaine']) ?>
+                                </td>
                                 <td>
                                     <a class="btn btn-outline-success btn-sm mb-1"
                                        href="index.php?module=abonnement&amp;route=formulaire&amp;id=<?= $a['id'] ?>">Modifier</a>
+                                    <a class="btn btn-outline-secondary btn-sm mb-1"
+                                       href="index.php?module=resiliation&amp;route=suivi&amp;id=<?= $a['id'] ?>">Sélectionner</a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

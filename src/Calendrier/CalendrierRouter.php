@@ -3,9 +3,14 @@ require_once __DIR__ . '/Controller/CalendrierController.php';
 
 class CalendrierRouter
 {
-    public function __construct(private CalendrierController $controleur) {}
+    private $controleur;
 
-    public function router(): void
+    public function __construct($controleur)
+    {
+        $this->controleur = $controleur;
+    }
+
+    public function router()
     {
         $route = $_GET['route'] ?? 'afficher';
 
