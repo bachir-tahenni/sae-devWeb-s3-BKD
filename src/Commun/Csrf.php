@@ -9,6 +9,11 @@ class Csrf
         return $_SESSION['jeton'];
     }
 
+    public static function champ(): string
+    {
+        return '<input type="hidden" name="jeton" value="' . self::jeton() . '">';
+    }
+
     public static function verifier($valeur): bool
     {
         if (!is_string($valeur) || !isset($_SESSION['jeton'])) {

@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/Xss.php';
 require_once __DIR__ . '/Csrf.php';
+require_once __DIR__ . '/Outils.php';
 
 class Template
 {

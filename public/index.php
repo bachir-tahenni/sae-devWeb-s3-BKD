@@ -1,15 +1,36 @@
 <?php
 session_start();
+date_default_timezone_set('Europe/Paris');
 
-require_once __DIR__ . '/../src/Accueil/AccueilRouter.php';
+require_once __DIR__ . '/../src/Authentification/AuthentificationRouter.php';
 require_once __DIR__ . '/../src/TableauDeBord/TableauDeBordRouter.php';
 require_once __DIR__ . '/../src/Abonnement/AbonnementRouter.php';
 require_once __DIR__ . '/../src/Calendrier/CalendrierRouter.php';
 
-$module = $_GET['module'] ?? 'accueil';
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && !Csrf::verifier($_POST['jeton'] ?? '')) {
+    http_response_code(403);
+    die('Formulaire expiré, rechargez la page.');
+}
 
-if ($module === 'accueil') {
-    $routeur = new AccueilRouter(new AccueilController(new AccueilView()));
+$role = $_SESSION['role'] ?? '';
+
+if (isset($_GET['module'])) {
+    $module = $_GET['module'];
+} elseif ($role == 'utilisateur') {
+    $module = 'tableau_de_bord';
+} else {
+    $module = 'authentification';
+}
+
+$modulesUtilisateur = ['tableau_de_bord', 'abonnement', 'calendrier'];
+
+if (in_array($module, $modulesUtilisateur) && $role != 'utilisateur') {
+    header('Location: index.php?module=authentification&route=connexion');
+    exit;
+}
+
+if ($module === 'authentification') {
+    $routeur = new AuthentificationRouter(new AuthentificationController(new AuthentificationView()));
 } elseif ($module === 'tableau_de_bord') {
     $routeur = new TableauDeBordRouter(new TableauDeBordController(new TableauDeBordView()));
 } elseif ($module === 'abonnement') {

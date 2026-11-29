@@ -22,7 +22,7 @@ CREATE TABLE categorie (
 
 CREATE TABLE fournisseur (
     id        INTEGER PRIMARY KEY,
-    nom       TEXT    NOT NULL UNIQUE,
+    nom       TEXT    NOT NULL UNIQUE COLLATE NOCASE,
     site_web  TEXT,
     logo      TEXT
 );
@@ -43,8 +43,8 @@ CREATE TABLE abonnement (
     id_fournisseur           INTEGER REFERENCES fournisseur (id) ON DELETE SET NULL
 );
 
-INSERT INTO utilisateur (pseudo, email, mot_de_passe_hash) VALUES
-('Demo', 'demo@abonio.fr', '$2y$10$Fs3qMmidgjKLzcwMwESfg.nOAjBFPv70yOuV8LtoQN0g0sv5ERGLK');
+INSERT INTO utilisateur (pseudo, email, mot_de_passe_hash, role) VALUES
+('Demo',      'demo@abonio.fr',    '$2y$10$JT2CrBrXQWCdJcfs/Df11.YD7.io2.h68KqmE.eX2yL4LHRuplAfG', 'utilisateur');
 
 INSERT INTO categorie (nom) VALUES
 ('Streaming'), ('Musique'), ('Télécom'), ('Sport');
