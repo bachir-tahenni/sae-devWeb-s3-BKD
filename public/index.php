@@ -8,6 +8,7 @@ require_once __DIR__ . '/../src/Abonnement/AbonnementRouter.php';
 require_once __DIR__ . '/../src/Calendrier/CalendrierRouter.php';
 require_once __DIR__ . '/../src/Resiliation/ResiliationRouter.php';
 require_once __DIR__ . '/../src/Communaute/CommunauteRouter.php';
+require_once __DIR__ . '/../src/Administration/AdministrationRouter.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && !Csrf::verifier($_POST['jeton'] ?? '')) {
     http_response_code(403);
@@ -20,6 +21,8 @@ if (isset($_GET['module'])) {
     $module = $_GET['module'];
 } elseif ($role == 'utilisateur') {
     $module = 'tableau_de_bord';
+} elseif ($role == 'administrateur') {
+    $module = 'administration';
 } else {
     $module = 'authentification';
 }
@@ -43,6 +46,8 @@ if ($module === 'authentification') {
     $routeur = new ResiliationRouter(new ResiliationController(new ResiliationView()));
 } elseif ($module === 'communaute') {
     $routeur = new CommunauteRouter(new CommunauteController(new CommunauteView()));
+} elseif ($module === 'administration') {
+    $routeur = new AdministrationRouter(new AdministrationController(new AdministrationView()));
 } else {
     http_response_code(404);
     die('Module inconnu');

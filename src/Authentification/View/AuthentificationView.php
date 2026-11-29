@@ -23,6 +23,9 @@ class AuthentificationView extends Vue
             <input class="form-control mb-3" type="password" id="mot_de_passe" name="mot_de_passe" required>
             <button class="btn btn-success w-100">Se connecter</button>
         </form>
+        <hr>
+        <p class="text-center small">
+            <a class="link-secondary" href="index.php?module=administration&amp;route=connexion">Espace administrateur</a></p>
         <?php
         $this->afficherPage('Connexion');
     }

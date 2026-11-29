@@ -1,5 +1,6 @@
 <?php
 $module = $_GET['module'] ?? '';
+$route = $_GET['route'] ?? '';
 ?>
 <header class="col-lg-3 col-xl-2 bg-dark" data-bs-theme="dark">
     <nav class="navbar navbar-expand-lg flex-lg-column align-items-lg-stretch">
@@ -12,6 +13,16 @@ $module = $_GET['module'] ?? '';
         </div>
         <div class="collapse navbar-collapse align-items-lg-stretch flex-lg-column mt-lg-3" id="menu">
             <ul class="navbar-nav nav-pills flex-lg-column w-100">
+                <?php if ($_SESSION['role'] == 'administrateur') : ?>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 <?= $route != 'catalogue' ? 'active bg-success' : '' ?>"
+                           href="index.php?module=administration&amp;route=moderation">Modération</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 <?= $route == 'catalogue' ? 'active bg-success' : '' ?>"
+                           href="index.php?module=administration&amp;route=catalogue">Catalogue et visuels</a>
+                    </li>
+                <?php else : ?>
                     <li class="nav-item">
                         <a class="nav-link px-3 <?= ($module == 'tableau_de_bord' || $module == '') ? 'active bg-success' : '' ?>"
                            href="index.php?module=tableau_de_bord&amp;route=afficher">Tableau de bord</a>
@@ -32,6 +43,7 @@ $module = $_GET['module'] ?? '';
                         <a class="nav-link px-3 <?= $module == 'resiliation' ? 'active bg-success' : '' ?>"
                            href="index.php?module=resiliation&amp;route=suivi">Résiliations</a>
                     </li>
+                <?php endif; ?>
             </ul>
             <form method="post" action="index.php?module=authentification&amp;route=deconnexion" class="mt-lg-5 px-3">
                 <?= Csrf::champ() ?>

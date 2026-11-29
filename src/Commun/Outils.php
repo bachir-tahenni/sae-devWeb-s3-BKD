@@ -69,6 +69,11 @@ function comparerPrix($a, $b)
 
 function afficherLogo()
 {
-    echo '<span class="badge bg-success">&#8635;</span> ';
+    $fichier = __DIR__ . '/../../public/uploads/logo.png';
+    if (file_exists($fichier)) {
+        echo '<img src="uploads/logo.png?v=' . filemtime($fichier) . '" alt="" height="36"> ';
+    } else {
+        echo '<span class="badge bg-success">&#8635;</span> ';
+    }
     echo '<span class="fw-bold">Abonio</span>';
 }

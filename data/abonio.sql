@@ -73,6 +73,7 @@ CREATE TABLE avis (
 
 INSERT INTO utilisateur (pseudo, email, mot_de_passe_hash, role) VALUES
 ('Demo',      'demo@abonio.fr',    '$2y$10$JT2CrBrXQWCdJcfs/Df11.YD7.io2.h68KqmE.eX2yL4LHRuplAfG', 'utilisateur'),
+('Admin',     'admin@abonio.fr',   '$2y$10$M9guFioHCpm41HoojtSxLOVARxnFkCJM8IxsdQg95wAUR76tUhrz.', 'administrateur'),
 ('Camille_R', 'camille@abonio.fr', '!', 'utilisateur'),
 ('Sofia_B',   'sofia@abonio.fr',   '!', 'utilisateur');
 
@@ -94,13 +95,13 @@ INSERT INTO abonnement (nom, prix, frequence, date_renouvellement, id_utilisateu
 ('Prime',          69.90, 'annuel',  '2027-03-14', 1, 1, 5);
 
 INSERT INTO message (contenu, date_envoi, id_utilisateur, id_fournisseur) VALUES
-('Quelqu''un a déjà résilié avant la date limite ? Comment ça s''est passé ?', '2026-11-03 18:42:00', 2, 1),
-('Est-ce que l''offre partagée est toujours disponible ?',                     '2026-11-04 09:17:00', 3, 1),
-('Je vends un compte partagé, contactez-moi en privé.',                        '2026-11-04 20:11:00', 3, 2);
+('Quelqu''un a déjà résilié avant la date limite ? Comment ça s''est passé ?', '2026-11-03 18:42:00', 3, 1),
+('Est-ce que l''offre partagée est toujours disponible ?',                     '2026-11-04 09:17:00', 4, 1),
+('Je vends un compte partagé, contactez-moi en privé.',                        '2026-11-04 20:11:00', 4, 2);
 
 INSERT INTO signalement (id_message, id_utilisateur, date_signalement) VALUES
-(3, 2, '2026-11-05 08:30:00');
+(3, 3, '2026-11-05 08:30:00');
 
 INSERT INTO avis (positif, commentaire, date_avis, id_utilisateur, id_fournisseur) VALUES
-(1, 'Prix correct et résiliation simple depuis la page du compte.', '2026-11-03 10:00:00', 2, 1),
-(0, 'Plusieurs hausses de prix en un an, c''est dommage.',          '2026-11-02 14:00:00', 3, 1);
+(1, 'Prix correct et résiliation simple depuis la page du compte.', '2026-11-03 10:00:00', 3, 1),
+(0, 'Plusieurs hausses de prix en un an, c''est dommage.',          '2026-11-02 14:00:00', 4, 1);
